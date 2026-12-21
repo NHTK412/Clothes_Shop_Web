@@ -1,0 +1,10 @@
+.git
+.github
+.env
+vendor
+node_modules
+storage/logs/*.log
+database/database.sqlite
+tests
+phpunit.xml
+README.md
