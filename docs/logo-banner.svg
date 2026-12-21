@@ -1,22 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" fill="none" role="img" aria-label="Clothes Shop API - Laravel E-Commerce Backend">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 132" fill="none" role="img" aria-label="Clothes Shop API - Laravel E-Commerce Backend">
   <defs>
-    <linearGradient id="cs-bg" x1="18" y1="16" x2="96" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0052FF"/>
-      <stop offset="100%" stop-color="#003EC7"/>
-    </linearGradient>
-    <linearGradient id="cs-card" x1="0" y1="0" x2="560" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1220"/>
+    <linearGradient id="cs-card" x1="0" y1="0" x2="600" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090E1A"/>
       <stop offset="100%" stop-color="#111C33"/>
     </linearGradient>
+    <linearGradient id="cs-cobalt-bright" x1="30" y1="16" x2="56" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4D88FF"/>
+      <stop offset="100%" stop-color="#0052FF"/>
+    </linearGradient>
   </defs>
-  <rect width="560" height="120" rx="20" fill="url(#cs-card)"/>
-  <rect x="0.75" y="0.75" width="558.5" height="118.5" rx="19.25" stroke="#263654" stroke-width="1.5"/>
-  <g transform="translate(26, 22)">
-    <rect x="0" y="0" width="76" height="76" rx="20" fill="url(#cs-bg)"/>
-    <path d="M33.8 25.5C33.8 22.8 35.8 20.6 38.3 20.6C40.7 20.6 42.7 22.5 42.7 24.9C42.7 27.1 41.1 28.5 39 29.5L38 30V32.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M38 32.2L19.4 43.2C17.8 44.2 18.4 46.6 20.3 46.6H24.2V54.5C24.2 55.8 25.3 56.9 26.6 56.9H49.4C50.7 56.9 51.8 55.8 51.8 54.5V46.6H55.7C57.6 46.6 58.2 44.2 56.6 43.2L38 32.2Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M32.6 35.6L38 40.6L43.4 35.6" stroke="#B7C4FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect width="600" height="132" rx="20" fill="url(#cs-card)"/>
+  <rect x="0.75" y="0.75" width="598.5" height="130.5" rx="19.25" stroke="#243350" stroke-width="1.5"/>
+
+  <g transform="translate(34, 24) scale(1.3)">
+    <path
+      d="M36.8 18.2C34.1 15.6 30.2 14 25.8 14C15.9 14 8.5 21.8 8.5 32C8.5 42.2 15.9 50 25.8 50C30.4 50 34.4 48.2 37.2 45.4"
+      stroke="#F8FAFC"
+      stroke-width="4.2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M15.2 21.2C12.3 24.2 10.7 27.9 10.7 32C10.7 36.1 12.3 39.8 15.2 42.8"
+      stroke="#F8FAFC"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M51.2 20.6C49.6 16.9 45.8 14.6 41.2 14.6C35.4 14.6 31.2 18 31.2 22.8C31.2 27.6 35.2 29.8 41.4 31.4C48.1 33.1 52.8 35.6 52.8 41.4C52.8 46.8 48.1 50.4 41.4 50.4C36.1 50.4 32 48.1 30.1 44.2"
+      stroke="#0D1526"
+      stroke-width="7.4"
+      stroke-linecap="round"
+    />
+    <path
+      d="M51.2 20.6C49.6 16.9 45.8 14.6 41.2 14.6C35.4 14.6 31.2 18 31.2 22.8C31.2 27.6 35.2 29.8 41.4 31.4C48.1 33.1 52.8 35.6 52.8 41.4C52.8 46.8 48.1 50.4 41.4 50.4C36.1 50.4 32 48.1 30.1 44.2"
+      stroke="url(#cs-cobalt-bright)"
+      stroke-width="4.0"
+      stroke-linecap="round"
+    />
+    <circle cx="52.6" cy="14.5" r="2.2" fill="#4D88FF"/>
   </g>
-  <text x="124" y="59" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8">Clothes Shop API</text>
-  <text x="125" y="86" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" letter-spacing="1.4">LARAVEL 13 REST API · VNPAY · GHN · JWT</text>
+
+  <line x1="138" y1="36" x2="138" y2="96" stroke="#283A5C" stroke-width="1.2"/>
+
+  <text x="164" y="64" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="600" letter-spacing="3.5">CLOTHES SHOP API</text>
+  <text x="165" y="91" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" letter-spacing="2.2">LARAVEL 13 REST API · VNPAY · GHN · JWT</text>
 </svg>
