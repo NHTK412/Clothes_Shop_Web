@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Clothes Shop Logo">
+  <defs>
+    <linearGradient id="cs-cobalt-bright" x1="28" y1="14" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4D88FF"/>
+      <stop offset="100%" stop-color="#0052FF"/>
+    </linearGradient>
+  </defs>
+  <path
+    d="M36.8 18.2C34.1 15.6 30.2 14 25.8 14C15.9 14 8.5 21.8 8.5 32C8.5 42.2 15.9 50 25.8 50C30.4 50 34.4 48.2 37.2 45.4"
+    stroke="#F8FAFC"
+    stroke-width="4.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M15.2 21.2C12.3 24.2 10.7 27.9 10.7 32C10.7 36.1 12.3 39.8 15.2 42.8"
+    stroke="#F8FAFC"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M51.2 20.6C49.6 16.9 45.8 14.6 41.2 14.6C35.4 14.6 31.2 18 31.2 22.8C31.2 27.6 35.2 29.8 41.4 31.4C48.1 33.1 52.8 35.6 52.8 41.4C52.8 46.8 48.1 50.4 41.4 50.4C36.1 50.4 32 48.1 30.1 44.2"
+    stroke="#0D1117"
+    stroke-width="7.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M51.2 20.6C49.6 16.9 45.8 14.6 41.2 14.6C35.4 14.6 31.2 18 31.2 22.8C31.2 27.6 35.2 29.8 41.4 31.4C48.1 33.1 52.8 35.6 52.8 41.4C52.8 46.8 48.1 50.4 41.4 50.4C36.1 50.4 32 48.1 30.1 44.2"
+    stroke="url(#cs-cobalt-bright)"
+    stroke-width="4.2"
+    stroke-linecap="round"
+  />
+  <circle cx="52.6" cy="14.5" r="2.2" fill="#4D88FF"/>
+</svg>

@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/logo-banner.svg" alt="Clothes Shop API" width="560" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/logo.svg" />
+    <img src="docs/logo.svg" alt="Clothes Shop" width="76" />
+  </picture>
 </p>
 
 <h3 align="center">Clothes Shop API</h3>
