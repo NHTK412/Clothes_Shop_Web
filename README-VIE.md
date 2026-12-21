@@ -27,7 +27,7 @@
   <a href="https://github.com/NHTK412/Clothes_Shop_Web/actions/workflows/ci.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/NHTK412/Clothes_Shop_Web/ci.yml?branch=master&label=CI&style=flat-square" alt="CI" />
   </a>
-  <img src="https://img.shields.io/badge/PHP-8.3%2B-4F5D95?style=flat-square" alt="PHP 8.3+" />
+  <img src="https://img.shields.io/badge/PHP-8.4%2B-4F5D95?style=flat-square" alt="PHP 8.4+" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-0F172A?style=flat-square" alt="MIT License" />
   </a>
@@ -67,7 +67,7 @@ Tài khoản Admin mặc định trên Docker: `admin@clothesshop.local` / `Admi
 
 ### Chạy trực tiếp trên máy
 
-Yêu cầu PHP 8.3+ (`pdo_mysql`, `pdo_sqlite`, `gd`, `mbstring`, `fileinfo`), Composer 2 và Node.js 20+.
+Yêu cầu PHP 8.4+ (`pdo_mysql`, `pdo_sqlite`, `gd`, `mbstring`, `fileinfo`), Composer 2 và Node.js 20+.
 
 ```bash
 composer install
