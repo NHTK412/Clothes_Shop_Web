@@ -98,7 +98,6 @@ class PromotionService
         }, 3);
     }
 
-
     public function syncDiscountPrices(): int
     {
         $updatedProducts = 0;

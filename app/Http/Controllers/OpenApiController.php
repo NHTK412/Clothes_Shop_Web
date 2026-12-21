@@ -30,7 +30,5 @@ class OpenApiController
             new OA\Response(response: 302, description: 'Chuyển hướng đến trang đặt lại mật khẩu ở frontend'),
         ]
     )]
-    public function resetPasswordRedirectDocumentation(): void
-    {
-    }
+    public function resetPasswordRedirectDocumentation(): void {}
 }
