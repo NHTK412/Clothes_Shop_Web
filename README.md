@@ -189,6 +189,21 @@ php artisan schedule:work
 - **Base API URL**: `http://localhost:8000/api`
 - **Health Check**: `GET http://localhost:8000/up`
 
+### Running with Docker (Recommended)
+
+Spin up MySQL 8.4, the Laravel API, and the Scheduler in one command:
+
+```bash
+# Start with sample catalog data enabled (idempotent — never duplicates on restart)
+MOCK_DATA=true docker compose up --build
+```
+
+- Set `MOCK_DATA=false` to boot with an empty catalog (admin account only).
+- Even when `MOCK_DATA=true`, `MockDataSeeder` checks if products already exist in the database and skips re-seeding to prevent duplicate records.
+- Default Docker demo accounts:
+  - **Admin**: `admin@clothesshop.local` / `Admin@123456`
+  - **Customer** (when `MOCK_DATA=true`): `customer@clothesshop.local` / `Customer@123456`
+
 ## Third-Party Configuration
 
 <details>
@@ -255,9 +270,11 @@ tests/                      # Feature and unit test suites
 
 ## Security Notes
 
-- Never commit `.env` or expose JWT, VNPAY, GHN, or Cloudinary secrets.
-- Always use HTTPS for VNPAY callbacks and GHN webhooks in production.
-- Set `APP_DEBUG=false` and rotate all sandbox credentials before deploying.
+- Server-side Firebase ID token verification for OAuth2 login (`FIREBASE_API_KEY`) prevents client email/UID spoofing.
+- Rate limiting (`throttle:15,1`) is enforced on `/api/auth/*` endpoints to mitigate brute-force attacks.
+- Upload validation enforces image MIME types (`jpg`, `jpeg`, `png`, `webp`) and a 2 MB size cap (`max:2048`).
+- Production error handling suppresses internal 500 exception messages when `APP_DEBUG=false`.
+- Never commit `.env` or expose JWT, VNPAY, GHN, or Cloudinary secrets; always use HTTPS for webhooks and callbacks in production.
 
 ## License
 
