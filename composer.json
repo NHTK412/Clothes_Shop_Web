@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "nhtk412/clothes-shop-api",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "RESTful E-commerce Backend API for Clothes Shop built with Laravel, JWT, VNPAY, GHN, and Cloudinary.",
+    "keywords": ["laravel", "ecommerce", "rest-api", "jwt", "vnpay", "ghn", "swagger"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

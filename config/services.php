@@ -68,4 +68,8 @@ return [
         'secure' => env('CLOUDINARY_SECURE', true),
     ],
 
+    'firebase' => [
+        'api_key' => env('FIREBASE_API_KEY'),
+    ],
+
 ];
