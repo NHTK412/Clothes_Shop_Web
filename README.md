@@ -1,118 +1,158 @@
-# Clothes Shop API
+<div align="center">
+  <img src="docs/logo-banner.svg" alt="Clothes Shop API" width="560" />
 
-Backend API cho hệ thống bán quần áo, xây dựng bằng Laravel. Dự án hỗ trợ quản lý sản phẩm và biến thể, giỏ hàng, voucher, khuyến mãi, đơn hàng, thanh toán COD/VNPAY, giao hàng GHN, đánh giá sản phẩm và các nghiệp vụ quản trị.
+  <p><strong>Production-style RESTful E-Commerce Backend built with Laravel 13, JWT Auth, VNPAY, GHN Logistics, and Cloudinary.</strong></p>
 
-## Công nghệ sử dụng
+  <p>
+    <a href="https://github.com/NHTK412/Clothes_Shop_Web/actions/workflows/ci.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/NHTK412/Clothes_Shop_Web/ci.yml?branch=master&label=CI&style=flat-square" alt="CI Status" />
+    </a>
+    <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3+" />
+    <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13" />
+    <img src="https://img.shields.io/badge/Auth-JWT%20%2B%20OAuth2-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT Auth" />
+    <img src="https://img.shields.io/badge/Docs-Swagger%20%2F%20OpenAPI-85EA2D?style=flat-square&logo=swagger&logoColor=black" alt="Swagger" />
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-003EC7?style=flat-square" alt="MIT License" />
+    </a>
+  </p>
 
-- PHP 8.3+
-- Laravel 13
-- MySQL hoặc SQLite
-- JWT Authentication
-- GHN API
-- VNPAY
-- Cloudinary
-- OpenAPI/Swagger
-- Vite và Tailwind CSS
-- PHPUnit
+  <p>
+    <a href="#-quick-start">Quick Start</a> •
+    <a href="#-architecture">Architecture</a> •
+    <a href="#-api-overview">API Overview</a> •
+    <a href="#-order--payment-workflow">Order Workflow</a> •
+    <a href="https://github.com/NHTK412/Clothes_Shop_Web_FE">Frontend Repository →</a>
+  </p>
+</div>
 
-## Chức năng chính
+---
 
-### Khách hàng
+## Overview
 
-- Đăng ký, đăng nhập, đăng nhập OAuth2 và đặt lại mật khẩu.
-- Quản lý hồ sơ và địa chỉ nhận hàng.
-- Xem, tìm kiếm, lọc và sắp xếp sản phẩm.
-- Lọc sản phẩm theo danh mục, khoảng giá, tồn kho và thuộc tính biến thể.
-- Quản lý giỏ hàng và sản phẩm yêu thích.
-- Áp dụng voucher cho giá trị đơn hàng hoặc phí vận chuyển.
-- Đặt hàng bằng COD hoặc VNPAY.
-- Theo dõi trạng thái đơn và thông tin vận chuyển GHN.
-- Hủy đơn hợp lệ và tạo yêu cầu hoàn tiền cho VNPAY khi cần.
-- Đánh giá sản phẩm trong đơn đã hoàn thành.
+**Clothes Shop API** is the backend service powering the [Clothes Shop](https://github.com/NHTK412/Clothes_Shop_Web_FE) fashion e-commerce platform. It provides a complete RESTful API covering multi-variant product catalogs, dynamic promotions, vouchers, shopping cart, COD & VNPAY payments, GHN shipping & webhook synchronization, inventory stock movements, product reviews, and role-based admin analytics.
 
-### Quản trị viên
+## Key Features
 
-- Quản lý sản phẩm, biến thể, danh mục và thuộc tính.
-- Quản lý tồn kho và các phiếu nhập/xuất.
-- Quản lý khách hàng.
-- Quản lý voucher và chương trình khuyến mãi.
-- Xem danh sách, chi tiết và thống kê doanh thu đơn hàng.
-- Tải ảnh sản phẩm lên Cloudinary.
+### Customer APIs
+- **Authentication & Accounts**: Email/password registration & login (JWT), OAuth2 login, password reset flow, user profile & multiple shipping addresses.
+- **Catalog & Discovery**: Product search, category browsing, multi-criteria filtering (price range, stock availability, variant attributes such as size/color), and sorting by effective discounted price.
+- **Shopping & Checkout**: Persistent cart, wishlist/favorites, voucher validation (order discount & shipping discount), COD and VNPAY online payment URL generation.
+- **Order Lifecycle**: Real-time GHN shipping fee calculation & tracking, order cancellation with automatic VNPAY refund request handling, and verified-purchase product reviews.
 
-## Quy ước giá sản phẩm
+### Admin APIs
+- **Catalog & Inventory**: Full CRUD for products, variants, categories, and attribute types/values; stock-in / stock-out inventory management; Cloudinary image upload.
+- **Growth & Promotions**: Voucher management (auto-generated codes, deactivation) and scheduled promotion campaigns with conflict detection.
+- **Operations & Reporting**: Customer management, order inspection, and revenue/order summary analytics.
+- **Automated Background Tasks**: Laravel Scheduler syncs active/upcoming promotions (`promotions:sync`) and cancels expired unpaid VNPAY orders (`app:sync-order`) every minute.
 
-`discount_price` là **số tiền được giảm**, không phải giá sau giảm.
+## Architecture
+
+```mermaid
+flowchart LR
+    FE[React 19 SPA<br/>Clothes Shop FE] -->|HTTPS / JSON + JWT| API[Laravel 13 REST API]
+    API --> DB[(MySQL 8 / SQLite)]
+    API --> VNPAY[VNPAY Payment Gateway]
+    VNPAY -->|Return Callback| API
+    API --> GHN[GHN Logistics API]
+    GHN -->|Order Status Webhook| API
+    API --> CLD[Cloudinary CDN]
+    CRON[Laravel Scheduler<br/>promotions:sync · app:sync-order] --> API
+```
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| **Runtime & Framework** | PHP 8.3+, Laravel 13 |
+| **Database** | MySQL 8+ (Production) / SQLite (Local & In-Memory Tests) |
+| **Authentication** | `php-open-source-saver/jwt-auth`, OAuth2 |
+| **Payments & Logistics** | VNPAY Payment Gateway, Giao Hàng Nhanh (GHN) API + Webhooks |
+| **Media Storage** | Cloudinary PHP SDK |
+| **API Documentation** | OpenAPI 3 / Swagger (`darkaonline/l5-swagger`) |
+| **Testing & Quality** | PHPUnit 12, Laravel Pint, GitHub Actions CI |
+
+## Domain Rules
+
+### Pricing Convention
+`discount_price` stores the **discount amount**, not the final price:
 
 ```text
 final_price = price - COALESCE(discount_price, 0)
 ```
 
-Các API lọc và sắp xếp theo giá sử dụng giá thực tế sau giảm của biến thể.
+All price filtering and sorting endpoints compute against the effective `final_price` of product variants.
 
-## Luồng trạng thái đơn hàng
+### Order & Payment Workflow
 
-| Trạng thái | Ý nghĩa |
+| Order Status | Description |
 | --- | --- |
-| `PENDING_PAYMENT` | Đơn VNPAY đã tạo và đang chờ thanh toán |
-| `CONFIRMED` | Đơn COD vừa tạo hoặc đơn VNPAY đã thanh toán thành công |
-| `SHIPPING` | GHN đã nhận và đang vận chuyển đơn |
-| `COMPLETED` | GHN giao hàng thành công |
-| `CANCELLED` | Khách hàng hủy đơn khi còn được phép |
-| `RETURNED` | GHN đang hoàn hoặc đã hoàn hàng |
+| `PENDING_PAYMENT` | VNPAY order created and awaiting payment confirmation |
+| `CONFIRMED` | COD order created, or VNPAY payment succeeded |
+| `SHIPPING` | Handed over to GHN and in transit |
+| `COMPLETED` | Delivered successfully by GHN |
+| `CANCELLED` | Cancelled by customer while eligible (`PENDING_PAYMENT` or `CONFIRMED`) |
+| `RETURNED` | Return in progress or completed by GHN |
 
-Quy tắc payment:
+- **COD**: Starts as `CONFIRMED` / `UNPAID`; transitions to `COMPLETED` / `PAID` upon GHN delivery webhook.
+- **VNPAY**: Starts as `PENDING_PAYMENT` / `UNPAID`; transitions to `CONFIRMED` / `PAID` on verified callback. Cancelling a paid VNPAY order creates a refund request and marks payment `REFUNDED` once processed.
 
-- COD được tạo với `CONFIRMED` và payment `UNPAID`.
-- Khi GHN giao COD thành công, order thành `COMPLETED` và payment thành `PAID`.
-- VNPAY được tạo với `PENDING_PAYMENT` và payment `UNPAID`.
-- Callback VNPAY thành công chuyển order sang `CONFIRMED` và payment sang `PAID`.
-- Chỉ đơn `PENDING_PAYMENT` hoặc `CONFIRMED` được hủy.
-- Hủy đơn VNPAY đã thanh toán sẽ tạo refund request; payment chỉ thành `REFUNDED` sau khi tiền thực sự được hoàn.
+## API Overview
 
-## Yêu cầu môi trường
+Protected routes require a JWT Bearer token:
 
-Máy phát triển cần có:
+```http
+Authorization: Bearer <access_token>
+Accept: application/json
+```
 
-- PHP 8.3 trở lên.
-- Composer.
-- Node.js và npm.
-- MySQL 8+ hoặc SQLite.
-- Các PHP extension phổ biến của Laravel: OpenSSL, PDO, Mbstring, Tokenizer, XML, Ctype, JSON, cURL và Fileinfo.
-- Extension GD nếu chạy toàn bộ test hoặc xử lý ảnh cục bộ.
+| Prefix | Access | Responsibility |
+| --- | --- | --- |
+| `/api/auth/*` | Public | Login, register, OAuth2, password reset |
+| `/api/products`, `/api/categories`, `/api/attributes` | Public / Admin | Product catalog, variants, categories, attributes |
+| `/api/profile`, `/api/addresses` | Customer | User profile & shipping address book |
+| `/api/cart/items` | Customer | Shopping cart CRUD & item counter |
+| `/api/order` | Customer | Place orders, track status, cancel, submit reviews |
+| `/api/vnpay/*` | Customer / Callback | Create VNPAY payment URL & handle return callback |
+| `/api/ghn/*` | Public / Customer / Webhook | Address lookup, shipping fee, order status webhook |
+| `/api/voucher`, `/api/promotion` | Customer / Admin | Voucher validation & promotion campaigns |
+| `/api/admin/*`, `/api/customers`, `/api/upload` | Admin (`ROLE_ADMIN`) | Orders, revenue summary, inventory, customers, uploads |
 
-## Cài đặt
+### Swagger / OpenAPI Documentation
+Start the server and open:
+- **Swagger UI**: `http://localhost:8000/swagger`
+- **OpenAPI YAML**: `http://localhost:8000/api-docs.yaml`
 
-### 1. Cài dependency
+Regenerate docs after updating OpenAPI attributes:
+```bash
+php artisan l5-swagger:generate
+```
+
+## Quick Start
+
+### Prerequisites
+- PHP 8.3+ (with `openssl`, `pdo`, `mbstring`, `tokenizer`, `xml`, `ctype`, `json`, `curl`, `fileinfo`, `gd`)
+- Composer 2+
+- MySQL 8+ or SQLite
+- Node.js 20+ & npm
+
+### Installation
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/NHTK412/Clothes_Shop_Web.git
+cd Clothes_Shop_Web
+
+# 2. Install dependencies
 composer install
 npm install
-```
 
-### 2. Tạo file môi trường
-
-Linux/macOS:
-
-```bash
+# 3. Configure environment
 cp .env.example .env
-```
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Tạo application key và JWT secret:
-
-```bash
 php artisan key:generate
 php artisan jwt:secret
 ```
 
-### 3. Cấu hình database
-
-Ví dụ MySQL:
+Configure database & admin credentials in `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -121,268 +161,104 @@ DB_PORT=3306
 DB_DATABASE=clothes_shop
 DB_USERNAME=root
 DB_PASSWORD=
-```
 
-Nếu dùng SQLite:
+FRONTEND_URL=http://localhost:5173
 
-```env
-DB_CONNECTION=sqlite
-DB_DATABASE=/duong-dan-tuyet-doi/database/database.sqlite
-```
-
-Tạo file SQLite nếu chưa có:
-
-```bash
-php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
-```
-
-### 4. Cấu hình tài khoản admin
-
-```env
 ADMIN_NAME=Administrator
 ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=change-this-password
 ADMIN_PHONE=0900000000
 ```
 
-Seeder sẽ bỏ qua bước tạo admin nếu `ADMIN_EMAIL` hoặc `ADMIN_PASSWORD` để trống.
-
-### 5. Chạy migration và seeder
+Run migrations and seeders:
 
 ```bash
 php artisan migrate --seed
 ```
 
-### 6. Build frontend assets
-
-Development:
+### Running Locally
 
 ```bash
-npm run dev
+# Start Laravel server, queue listener, log viewer, and Vite
+composer run dev
+
+# In a separate terminal, run the task scheduler
+php artisan schedule:work
 ```
 
-Production:
+- **Base API URL**: `http://localhost:8000/api`
+- **Health Check**: `GET http://localhost:8000/up`
 
-```bash
-npm run build
-```
+## Third-Party Configuration
 
-## Cấu hình dịch vụ ngoài
-
-### GHN
+<details>
+<summary><strong>GHN Logistics, VNPAY, Cloudinary & Mail environment variables</strong></summary>
 
 ```env
+# GHN Logistics
 GHN_BASE_URL=https://dev-online-gateway.ghn.vn
 GHN_TOKEN=
 GHN_SHOP_ID=
 GHN_WEBHOOK_TOKEN=replace-with-a-random-secret
 GHN_VERIFY_SSL=true
-GHN_DEFAULT_SERVICE_TYPE_ID=2
-GHN_DEFAULT_WEIGHT=300
-GHN_DEFAULT_LENGTH=25
-GHN_DEFAULT_WIDTH=20
-GHN_DEFAULT_HEIGHT=3
-```
 
-Webhook cập nhật trạng thái đơn:
-
-```text
-POST /api/ghn/webhook/order-status
-```
-
-GHN cần gửi mã vận đơn và token webhook. Token có thể được gửi qua `X-GHN-Webhook-Token`, `X-Webhook-Token`, Bearer token hoặc trường `token` trong body.
-
-### VNPAY
-
-```env
+# VNPAY Payment Gateway
 VNPAY_PAYMENT_URL=https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
 VNPAY_TMN_CODE=
 VNPAY_HASH_SECRET=
 VNPAY_RETURN_URL=http://localhost:8000/api/vnpay/return
-VNPAY_VERSION=2.1.0
-VNPAY_COMMAND=pay
-VNPAY_CURRENCY=VND
-VNPAY_LOCALE=vn
-VNPAY_ORDER_TYPE=other
-VNPAY_EXPIRE_MINUTES=15
-```
 
-Không đưa `VNPAY_HASH_SECRET` vào frontend hoặc commit lên Git.
-
-### Cloudinary
-
-```env
+# Cloudinary
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 CLOUDINARY_SECURE=true
 ```
 
-Các giá trị Cloudinary mẫu trong `.env.example` chỉ là placeholder và không dùng được cho upload thật.
+GHN webhook endpoint: `POST /api/ghn/webhook/order-status` (accepts webhook token via `X-GHN-Webhook-Token`, `X-Webhook-Token`, `Authorization: Bearer`, or body `token`).
 
-### Mail và frontend URL
+</details>
 
-Để gửi email đặt lại mật khẩu, cấu hình mail driver phù hợp và URL frontend:
+## Testing & Code Quality
 
-```env
-FRONTEND_URL=http://localhost:5173
-MAIL_MAILER=smtp
-MAIL_HOST=
-MAIL_PORT=587
-MAIL_USERNAME=
-MAIL_PASSWORD=
-MAIL_FROM_ADDRESS=no-reply@example.com
-MAIL_FROM_NAME="${APP_NAME}"
-```
-
-## Chạy dự án
-
-Cách nhanh nhất:
+Tests run against SQLite in-memory as configured in `phpunit.xml`:
 
 ```bash
-composer run dev
-```
-
-Lệnh trên chạy Laravel server, queue listener, log viewer và Vite. Scheduler cần chạy ở terminal riêng:
-
-```bash
-php artisan schedule:work
-```
-
-Hoặc chạy từng tiến trình:
-
-```bash
-php artisan serve
-php artisan queue:work
-php artisan schedule:work
-npm run dev
-```
-
-API mặc định:
-
-```text
-http://localhost:8000/api
-```
-
-Health check:
-
-```text
-GET http://localhost:8000/up
-```
-
-## Scheduler
-
-Scheduler hiện chạy mỗi phút:
-
-- `promotions:sync`: đồng bộ giá và trạng thái khuyến mãi.
-- `app:sync-order`: hủy đơn VNPAY chưa thanh toán sau thời gian chờ.
-
-Trong production, cấu hình cron gọi scheduler của Laravel:
-
-```cron
-* * * * * cd /path/to/clothes_shop && php artisan schedule:run >> /dev/null 2>&1
-```
-
-## Xác thực API
-
-Các API được bảo vệ sử dụng JWT:
-
-```http
-Authorization: Bearer <access_token>
-Accept: application/json
-```
-
-Nhóm endpoint chính:
-
-- `/api/auth/*`: xác thực và đặt lại mật khẩu.
-- `/api/products`, `/api/categories`, `/api/attributes`: catalog sản phẩm.
-- `/api/cart/items`: giỏ hàng.
-- `/api/order`: đơn hàng khách hàng.
-- `/api/vnpay/*`: thanh toán VNPAY.
-- `/api/ghn/*`: địa chỉ, phí vận chuyển và webhook GHN.
-- `/api/admin/*`: đơn hàng, tồn kho và báo cáo quản trị.
-- `/api/voucher`, `/api/promotion`: voucher và khuyến mãi.
-
-Xem danh sách route đầy đủ:
-
-```bash
-php artisan route:list --except-vendor
-```
-
-## Swagger/OpenAPI
-
-Tạo lại tài liệu sau khi sửa annotation:
-
-```bash
-php artisan l5-swagger:generate
-```
-
-Khởi động ứng dụng và truy cập:
-
-```text
-http://localhost:8000/swagger
-```
-
-OpenAPI YAML:
-
-```text
-http://localhost:8000/api-docs.yaml
-```
-
-Trong Swagger UI, dùng nút **Authorize** và nhập JWT Bearer token để gọi các endpoint yêu cầu đăng nhập.
-
-## Kiểm thử và format code
-
-Chạy toàn bộ test:
-
-```bash
+# Run full test suite
 composer test
-```
 
-Chạy một nhóm test:
-
-```bash
+# Run specific feature tests
 php artisan test tests/Feature/OrderStatusWorkflowTest.php
 php artisan test tests/Feature/ProductControllerTest.php
+
+# Format code with Laravel Pint
+./vendor/bin/pint
 ```
 
-Format code:
-
-```bash
-php vendor/bin/pint
-```
-
-Test sử dụng SQLite in-memory theo cấu hình trong `phpunit.xml`.
-
-## Cấu trúc thư mục chính
+## Project Structure
 
 ```text
 app/
-├── Console/Commands/       Artisan commands
-├── Enums/                  Enum nghiệp vụ
-├── Http/Controllers/       API controllers và OpenAPI attributes
-├── Http/Middleware/        Middleware phân quyền
-├── Http/Services/          Nghiệp vụ order, GHN và VNPAY
-└── Models/                 Eloquent models
-
-database/
-├── factories/
-├── migrations/
-└── seeders/
-
-routes/
-├── api.php
-├── console.php
-└── web.php
-
-storage/api-docs/            Tài liệu OpenAPI đã generate
-tests/                       Unit và feature tests
+├── Console/Commands/       # Scheduled Artisan commands (promotions:sync, app:sync-order)
+├── Enums/                  # Domain enums (OrderStatus, PaymentStatus, etc.)
+├── Http/
+│   ├── Controllers/        # REST controllers with OpenAPI 3 attributes
+│   ├── Middleware/         # Role-based access control (EnsureUserIsAdmin)
+│   ├── Requests/           # FormRequest validation classes
+│   └── Services/           # Business logic (Order, Auth, GHN, VNPAY)
+└── Models/                 # Eloquent models & relationships
+database/                   # Factories, migrations, and seeders
+routes/                     # api.php, console.php, web.php
+storage/api-docs/           # Generated OpenAPI JSON/YAML specs
+tests/                      # Feature and unit test suites
 ```
 
-## Lưu ý bảo mật
+## Security Notes
 
-- Không commit file `.env`.
-- Không ghi log hoặc trả về API các secret của JWT, GHN, VNPAY và Cloudinary.
-- Dùng HTTPS cho callback VNPAY và webhook GHN ở production.
-- Đặt `APP_DEBUG=false` và thay toàn bộ credential sandbox trước khi deploy.
-- Sử dụng webhook token đủ dài, ngẫu nhiên và khác credential của GHN.
+- Never commit `.env` or expose JWT, VNPAY, GHN, or Cloudinary secrets.
+- Always use HTTPS for VNPAY callbacks and GHN webhooks in production.
+- Set `APP_DEBUG=false` and rotate all sandbox credentials before deploying.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
