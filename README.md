@@ -134,6 +134,12 @@ VNPAY:  PENDING_PAYMENT (UNPAID) ──► CONFIRMED (PAID) ──► SHIPPING �
 | `routes/api.php` | Public, customer (`auth:api`), and admin (`auth:api`, `admin`) routes |
 | `tests/Feature` | Feature tests covering orders, catalog, promotions, vouchers, and seeders |
 
+## API Documentation
+
+| Swagger UI Overview | Endpoint Schema & Try It Out |
+| :---: | :---: |
+| <img src="docs/screenshots/swagger-overview.png" alt="Swagger UI Overview" width="100%" /> | <img src="docs/screenshots/swagger-endpoint.png" alt="Swagger Endpoint Schema" width="100%" /> |
+
 ## Testing
 
 Tests run against SQLite in-memory (`phpunit.xml`):

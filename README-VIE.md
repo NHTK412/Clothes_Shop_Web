@@ -134,6 +134,12 @@ VNPAY:  PENDING_PAYMENT (UNPAID) ──► CONFIRMED (PAID) ──► SHIPPING �
 | `routes/api.php` | Phân nhóm route công khai, khách hàng (`auth:api`) và admin (`auth:api`, `admin`) |
 | `tests/Feature` | Feature tests cho đơn hàng, sản phẩm, khuyến mãi, voucher và seeder |
 
+## Tài liệu API (Swagger)
+
+| Tổng quan Swagger UI | Chi tiết Endpoint & Schema |
+| :---: | :---: |
+| <img src="docs/screenshots/swagger-overview.png" alt="Tổng quan Swagger UI" width="100%" /> | <img src="docs/screenshots/swagger-endpoint.png" alt="Chi tiết Endpoint Swagger" width="100%" /> |
+
 ## Kiểm thử
 
 Test chạy trên SQLite in-memory theo cấu hình trong `phpunit.xml`:
