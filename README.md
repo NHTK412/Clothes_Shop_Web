@@ -136,9 +136,13 @@ VNPAY:  PENDING_PAYMENT (UNPAID) ──► CONFIRMED (PAID) ──► SHIPPING �
 
 ## API Documentation
 
-| Swagger UI Overview | Endpoint Schema & Try It Out |
-| :---: | :---: |
-| <img src="docs/screenshots/swagger-overview.png" alt="Swagger UI Overview" width="100%" /> | <img src="docs/screenshots/swagger-endpoint.png" alt="Swagger Endpoint Schema" width="100%" /> |
+### Swagger UI Overview
+
+![Swagger UI Overview](docs/screenshots/swagger-overview.png)
+
+### Endpoint Group Details
+
+![Endpoint Group Details](docs/screenshots/swagger-endpoint.png)
 
 ## Testing
 

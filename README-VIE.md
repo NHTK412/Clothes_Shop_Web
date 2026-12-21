@@ -136,9 +136,13 @@ VNPAY:  PENDING_PAYMENT (UNPAID) ──► CONFIRMED (PAID) ──► SHIPPING �
 
 ## Tài liệu API (Swagger)
 
-| Tổng quan Swagger UI | Chi tiết Endpoint & Schema |
-| :---: | :---: |
-| <img src="docs/screenshots/swagger-overview.png" alt="Tổng quan Swagger UI" width="100%" /> | <img src="docs/screenshots/swagger-endpoint.png" alt="Chi tiết Endpoint Swagger" width="100%" /> |
+### Tổng quan Swagger UI
+
+![Tổng quan Swagger UI](docs/screenshots/swagger-overview.png)
+
+### Chi tiết 1 nhóm endpoint
+
+![Chi tiết 1 nhóm endpoint](docs/screenshots/swagger-endpoint.png)
 
 ## Kiểm thử
 
