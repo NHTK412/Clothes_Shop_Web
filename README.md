@@ -19,7 +19,8 @@
   <a href="#tech-stack">Tech Stack</a> &middot;
   <a href="#domain-rules">Domain Rules</a> &middot;
   <a href="#repository-structure">Structure</a> &middot;
-  <a href="#testing">Testing</a>
+  <a href="#testing">Testing</a> &middot;
+  <a href="README-VIE.md">Tiếng Việt</a>
 </p>
 
 <p align="center">
