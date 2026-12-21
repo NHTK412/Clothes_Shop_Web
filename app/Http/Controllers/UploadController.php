@@ -85,7 +85,7 @@ class UploadController extends Controller
     public function uploadProductImage(Request $request)
     {
         $request->validate([
-            'image' => 'required|image|mimes:jpg,jpeg,png,webp',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $cloudinaryConfig = config('services.cloudinary', []);
@@ -130,10 +130,14 @@ class UploadController extends Controller
                 ],
             ]);
         } catch (Throwable $e) {
+            $message = config('app.debug')
+                ? 'Không thể upload ảnh lên Cloudinary: '.$e->getMessage()
+                : 'Không thể upload ảnh lên Cloudinary. Vui lòng thử lại sau.';
+
             return response()->json([
                 'status' => 500,
                 'success' => false,
-                'message' => 'Không thể upload ảnh lên Cloudinary: ' . $e->getMessage(),
+                'message' => $message,
                 'data' => null,
             ], 500);
         }

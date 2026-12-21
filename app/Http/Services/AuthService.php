@@ -6,6 +6,8 @@ use App\Models\OauthProvider;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use RuntimeException;
 
 class AuthService
 {
@@ -36,19 +38,48 @@ class AuthService
         string $password
     ) {
         if (User::where('email', $email)->exists()) {
-            $user = User::where('email', $email)->first();
-            $user->password = bcrypt($password);
-            $user->save();
-
-            return $user;
-        } else {
-            return User::create([
-                'name' => $name,
-                'email' => $email,
-                'phone' => $phone,
-                'password' => bcrypt($password),
-            ]);
+            return null;
         }
+
+        return User::create([
+            'name' => $name,
+            'email' => $email,
+            'phone' => $phone,
+            'password' => bcrypt($password),
+        ]);
+    }
+
+    /**
+     * Verify a Firebase ID token with Google Identity Toolkit and return verified user claims.
+     *
+     * @return array{uid: string, email: string, name: ?string}|null
+     */
+    public function verifyFirebaseIdToken(string $idToken): ?array
+    {
+        $apiKey = trim((string) config('services.firebase.api_key', ''));
+        if ($apiKey === '') {
+            throw new RuntimeException('Firebase OAuth verification is not configured.');
+        }
+
+        $response = Http::timeout(10)->post(
+            'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='.urlencode($apiKey),
+            ['idToken' => $idToken]
+        );
+
+        if (! $response->successful()) {
+            return null;
+        }
+
+        $firebaseUser = $response->json('users.0');
+        if (! is_array($firebaseUser) || empty($firebaseUser['localId']) || empty($firebaseUser['email'])) {
+            return null;
+        }
+
+        return [
+            'uid' => (string) $firebaseUser['localId'],
+            'email' => (string) $firebaseUser['email'],
+            'name' => isset($firebaseUser['displayName']) ? (string) $firebaseUser['displayName'] : null,
+        ];
     }
 
     public function oauth2Login($provider, $uid, $email, $name = null)

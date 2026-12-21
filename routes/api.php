@@ -17,7 +17,7 @@ use App\Http\Controllers\VnpayController;
 use App\Http\Controllers\VoucherController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('auth')->group(function () {
+Route::prefix('auth')->middleware('throttle:15,1')->group(function () {
     Route::post('/login', [AuthController::class, 'authenticateApi'])->name('login.authenticate');
     Route::post('/register', [AuthController::class, 'registerApi'])->name('register.api');
     Route::post('/send-reset-link', [AuthController::class, 'sendResetPasswordLinkApi'])->name('send.reset.link.api');

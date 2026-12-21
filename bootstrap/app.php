@@ -65,10 +65,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 ? $exception->getStatusCode()
                 : 500;
 
+            $message = ($status >= 500 && ! config('app.debug'))
+                ? 'Internal server error.'
+                : ($exception->getMessage() ?: 'Server error');
+
             return response()->json([
                 'status' => $status,
                 'success' => false,
-                'message' => $exception->getMessage() ?: 'Server error',
+                'message' => $message,
                 'data' => null,
             ], $status);
         });

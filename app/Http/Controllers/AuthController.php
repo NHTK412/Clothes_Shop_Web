@@ -207,16 +207,30 @@ class AuthController extends Controller
     {
         $request->validate([
             'provider' => 'required|string|in:GOOGLE',
-            'email' => 'required|string',
-            'uid' => 'required|string',
-            'name' => 'nullable|string',
+            'id_token' => 'required|string',
         ]);
+
+        try {
+            $verified = $this->authService->verifyFirebaseIdToken($request->input('id_token'));
+        } catch (\RuntimeException $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'OAuth2 login is not configured on the server.',
+            ], 503);
+        }
+
+        if (! $verified) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Token xác thực OAuth2 không hợp lệ hoặc đã hết hạn.',
+            ], 401);
+        }
 
         $result = $this->authService->oauth2Login(
             $request->input('provider'),
-            $request->input('uid'),
-            $request->input('email'),
-            $request->input('name')
+            $verified['uid'],
+            $verified['email'],
+            $verified['name']
         );
 
         if (! $result) {
