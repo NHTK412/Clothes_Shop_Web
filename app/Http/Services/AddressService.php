@@ -39,7 +39,7 @@ class AddressService
     {
         return DB::transaction(function () use ($user, $addressId, $data) {
             $address = $this->findForUser($user, $addressId);
-            $shouldBeDefault = (bool) ($data['is_default'] ?? false); 
+            $shouldBeDefault = (bool) ($data['is_default'] ?? false);
 
             if ($shouldBeDefault) {
                 $this->clearDefault($user);

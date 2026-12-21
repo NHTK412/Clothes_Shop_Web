@@ -88,7 +88,7 @@ class AppServiceProvider extends ServiceProvider
 
                             if ($namespace !== null && $className !== null) {
                                 $normalizedNamespace = trim($namespace);
-                                $fullClassName = $normalizedNamespace === '' ? $className : $normalizedNamespace . '\\' . $className;
+                                $fullClassName = $normalizedNamespace === '' ? $className : $normalizedNamespace.'\\'.$className;
                                 $cloudinaryClassMap[$fullClassName] = $file->getPathname();
                             }
                         }
@@ -98,6 +98,7 @@ class AppServiceProvider extends ServiceProvider
 
                     if (isset($cloudinaryClassMap[$class])) {
                         require_once $cloudinaryClassMap[$class];
+
                         return;
                     }
                 }

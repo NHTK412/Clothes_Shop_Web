@@ -16,7 +16,7 @@ class UploadControllerTest extends TestCase
         $request->files->set('image', $uploadedFile);
         config(['services.cloudinary' => ['cloud_name' => '', 'api_key' => '', 'api_secret' => '']]);
 
-        $controller = new UploadController();
+        $controller = new UploadController;
         $response = $controller->uploadProductImage($request);
 
         $this->assertEquals(500, $response->getStatusCode());
